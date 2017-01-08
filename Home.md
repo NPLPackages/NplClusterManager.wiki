@@ -10,3 +10,4 @@
 4. 操作日志 日志列表
 5. 集群 资源占用情况；调整资源配置
   
+![示意图](https://github.com/NPLPackages/NplClusterManager/blob/master/images/ClusterManager.png)
