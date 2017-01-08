@@ -11,3 +11,9 @@
 5. 集群 资源占用情况；调整资源配置  
   
 ![示意图](https://github.com/NPLPackages/NplClusterManager/blob/master/images/ClusterManager.png)
+
+
+## 存在的疑问
+1. 集群中的各台主机如何在NPL下实现互联    
+2. 每一个实例就是一个进程，如果存在子进程的话该如何处理    
+3. 进程操作是否考虑优先级    
