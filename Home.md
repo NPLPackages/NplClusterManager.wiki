@@ -57,7 +57,7 @@ and can be made into a server.
 ```
 
 ### Monitoring: 
-- process timeout
+- process timeout, status of a user process.
 - cpu, memory, disk, ...: via shell command or NPLRuntime
 ### Examples:
 ```lua
