@@ -1,6 +1,7 @@
 ## Network Topology
 An NPL cluster has one or more servers for communication in the cluster, and some computing nodes for computing. Every node can communicate with the current server, while they can not communicate with each other. Every node has a servers list which indicates the IP address of the current server and some spare servers. What is more, the servers list is same on differnent ndoes, and it is modified. It will try to communicate with a spare server when a node failed to communicate with current server. in the mean while, nodes will modify the servers list. 
-![Networks](./images/Networks.png)
+
+![Networks](https://github.com/NPLPackages/NplClusterManager/blob/master/images/Networks.png)
 
 ## Cluster Setup 
 Every node and server in the cluster will install NPLRuntime at first.
