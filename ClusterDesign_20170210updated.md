@@ -17,7 +17,7 @@
 
 2. 每个节点同时作为计算节点和控制节点，同时开启一个NodeServer（即NetServer）和一个NodeClient（即NetClient）  
 3. NodeServer的作用，当控制节点向自身节点请求资源和日志信息时，用于返回自身节点的计算资源和日志信息；并且返回用户请求执行的指令结果；
-* NodeServer.lua
+    NodeServer.lua
     ```
     HostName = "node1",
     IP = " ",
@@ -30,15 +30,23 @@
     LogList = {},
 
     local function activate()
-
+        NPL.StartNetServer("127.0.0.1", "60001");
+        local worker = NPL.CreateRuntimeState(rts_name, 0);
+        worker:Start();
+        if(msg and msg == ... )
+            return ...
+        end
     end
     NPL.this(activate)
     ```
 
 4. NodeClient的作用，作为控制节点向NodeList中所有节点请求其资源和日志信息
-* NodeClient.lua
+    NodeClient.lua
     ```
     local function activate()
+        NPL.StartNetServer("0", "0");
+        NPL.AddNPLRuntimeAddress({host="127.0.0.1", port="60001", nid="simpleserver"})
+        local res = NPL.activate(string.format("(%s)%s:...", msg.rts_name, msg.nid or msg.tid), {TestCase = "TP", rts_name = msg.rts_name, data=msg.data})
 
     end
     NPL.this(activate)
