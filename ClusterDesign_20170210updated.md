@@ -14,3 +14,5 @@ git submodule init
 git submodule update
 ./build_linux.sh
 ```
+
+2. 每个节点同时作为计算节点和控制节点，同时开启一个NodeServer（即NetServer）和一个NodeClient（即NetClient）；
