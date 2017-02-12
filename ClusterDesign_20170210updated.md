@@ -8,12 +8,13 @@
 
 ## 节点设置和集群初始化
 1. 每个计算节点都必须安装NPLRuntime
-```
-git clone https://github.com/LiXizhi/NPLRuntime.git
-git submodule init
-git submodule update
-./build_linux.sh
-```
+    ```
+    git clone https://github.com/LiXizhi/NPLRuntime.git
+    git submodule init
+    git submodule update
+    ./build_linux.sh
+    ```  
+
 2. 每个节点同时作为计算节点和控制节点，同时开启一个NodeServer（即NetServer）和一个NodeClient（即NetClient）  
 3. NodeServer的作用，当控制节点向自身节点请求资源和日志信息时，用于返回自身节点的计算资源和日志信息；并且返回用户请求执行的指令结果；
 * NodeServer.lua
@@ -37,5 +38,8 @@ NPL.this(activate)
 4. NodeClient的作用，作为控制节点向NodeList中所有节点请求其资源和日志信息
 * NodeClient.lua
 ```
+local function activate()
 
+end
+NPL.this(activate)
 ```
