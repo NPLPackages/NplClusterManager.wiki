@@ -8,7 +8,4 @@ end
 NPL.this(activate)
 ```
 
-* NodeClient
-```
-
-```
+NodeServer有两个作用，一是对于user的请求做出回应，而是对于NodeClient的请求做出回应，
