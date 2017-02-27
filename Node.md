@@ -17,9 +17,9 @@ local function activate()
 		echo(msg);
                 if(msg.type == "res") then
                        local res = LocalResourceInfo.getLocalResourceInfo();
-                       NPL.activate()
+                       NPL.activate(client_file, {res});
                 elseif(msg.type == "cmd") then
-                       
+                       CmdRunner.run(msg.script);
 
 		end	
 	end
