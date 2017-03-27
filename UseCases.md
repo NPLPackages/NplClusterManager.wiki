@@ -1,0 +1,6 @@
+## Use Case Of NPL Clusters
+The NPL Cluster is for general purpose NPL-process cluster. 
+
+Below are some real world use cases from our clients' requests: 
+- NPL CAD server render farm. ususally process that can take several minutes and return the results
+- Temporary game servers for grid (as used in ps.16.com):  the server resources are provided to the end user (the end user connect directly to it). When there are no more users on a server, it releases the resource. 
