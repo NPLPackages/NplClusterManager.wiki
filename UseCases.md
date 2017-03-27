@@ -1,5 +1,5 @@
 ## Use Case Of NPL Clusters
-The NPL Cluster is for general purpose NPL-process cluster. 
+The NPL Cluster is for general purpose NPL-process and resource management on dynamic clusters. 
 
 Below are some real world use cases from our clients' requests: 
 - NPL CAD server render farm. ususally process that can take several minutes and return the results
