@@ -1,0 +1,33 @@
+# Docker 
+
+## Install docker latest version   
+Do not install docker.io! It is not the latest docker version, and it may be has bugs at mesos and kubernetes application.   
+Follow this steps to install docker latest version.
+
+* first, let's update the package database:   
+```sudo apt-get update   ```
+
+* Now let's install Docker. Add the GPG key for the official Docker repository to the system:    
+```
+sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
+```
+
+* Add the Docker repository to APT sources:
+```
+sudo apt-add-repository 'deb https://apt.dockerproject.org/repo ubuntu-xenial main'
+```
+
+* Update the package database with the Docker packages from the newly added repo:
+```
+sudo apt-get update
+```
+
+* Make sure you are about to install from the Docker repo instead of the default Ubuntu 16.04 repo:
+```
+apt-cache policy docker-engine
+```
+
+* Finally, install Docker:
+```
+sudo apt-get install -y docker-engine
+```
