@@ -2,6 +2,8 @@
 docker run -d \
 -e MYID=1 \
 -p 2181:2181 \
+-p 2888:2888 \
+-p 3888:3888 \
 -e SERVERS=0.0.0.0 \
 --name=zookeeper_t \
 --net=host \
