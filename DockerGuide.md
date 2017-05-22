@@ -35,7 +35,8 @@ sudo apt-get install -y docker-engine
 ## Key components
 * docker client
 * docker server (daemon)    
-[details](https://diveintodocker.com/blog/understanding-how-the-docker-daemon-and-docker-cli-work-together)
+[details](https://diveintodocker.com/blog/understanding-how-the-docker-daemon-and-docker-cli-work-together)    
+
 * image (system images)
 * container (carrier running images, to make the applications isolated from outside)
 * registry (docker hub (docker.io), gcr.io, private registry)
@@ -61,4 +62,16 @@ sudo apt-get install -y docker-engine
 * docker save
 
 ## Dockerfile: Script for building images
+```
+FROM ubuntu:latest
 
+MAINTAINER xuntian "li.zq@foxmail.com"
+
+RUN apt-get -y update && apt-get -y install nginx && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+EXPOSE 80
+
+STOPSIGNAL SIGQUIT
+
+CMD ["nginx", "-g", "daemon off;"]
+```
