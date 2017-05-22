@@ -31,3 +31,31 @@ apt-cache policy docker-engine
 ```
 sudo apt-get install -y docker-engine
 ```
+
+## Key components
+* docker client
+* docker server (daemon) (details)[https://diveintodocker.com/blog/understanding-how-the-docker-daemon-and-docker-cli-work-together]
+* image (system images)
+* container (carrier running images, to make the applications isolated from outside)
+* registry (docker hub (docker.io), gcr.io, private registry)
+
+## Docker command
+* docker info 
+* docker version
+* docker help 
+* docker logs   
+
+* docker search 
+* docker pull 
+* docker images
+* docker rmi 
+* docker inspect
+* docker run 
+* docker stop 
+* docker start 
+* docker exec / docker attach
+* docker commit 
+* docker save
+
+## Dockerfile: Script for building images
+
