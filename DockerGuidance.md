@@ -79,3 +79,5 @@ docker run -dti -p 80 xuntian/mynginxtest
 docker run -dti -p 80 -v /root/nginx/www:/var/www/html xuntian/mynginxtest  
 ```   
 
+## Dcoekr Registry
+[details](https://github.com/NPLPackages/NplClusterManager/wiki/DockerRegistry)
