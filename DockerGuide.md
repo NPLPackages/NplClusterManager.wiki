@@ -54,6 +54,8 @@ sudo apt-get install -y docker-engine
 * docker run 
 * docker stop 
 * docker start 
+* docke ps -a
+* docker rm 
 * docker exec / docker attach
 * docker commit 
 * docker save
