@@ -1,4 +1,4 @@
-# Mesos Introduction
+# Mesos
 
 ## Key components  
 * zookeeper 
@@ -13,3 +13,65 @@
 3. Framework是指外部的计算框架，如Hadoop，Mesos等，这些计算框架可通过注册的方式接入mesos，以便mesos进行统一管理和资源分配。**Mesos要求可接入的框架必须有一个调度器模块**，该调度器负责框架内部的任务调度。   
 
 4. Executor主要用于启动框架内部的task。由于不同的框架，启动task的接口或者方式不同，**当一个新的框架要接入mesos时，需要编写一个executor，告诉mesos如何启动该框架中的task。**
+
+## Deploy Mesos using Docker images
+* mesoscloud/zookeeper
+```
+docker run -d \
+-e MYID=1 \
+-p 2181:2181 \
+-p 2888:2888 \
+-p 3888:3888 \
+-e SERVERS=0.0.0.0 \
+--name=zookeeper_t \
+--net=host \
+--restart=always \
+mesoscloud/zookeeper
+```
+* mesoscloud/mesos-master
+```
+docker run -d \
+--net=host \
+-e MESOS_HOSTNAME=${HOST_IP} \
+-e MESOS_IP=${HOST_IP} \
+-e MESOS_QUORUM=1 \
+-e MESOS_ZK=zk://${HOST_IP}:2181/mesos \
+--name mesos-master  \
+--restart always \
+mesoscloud/mesos-master
+```
+* mesoscloud/marathon
+```
+docker run -d \
+--net host \
+-e MARATHON_HOSTNAME=${HOST_IP} \
+-e MARATHON_HTTPS_ADDRESS=${HOST_IP} \
+-e MARATHON_HTTP_ADDRESS=${HOST_IP} \
+-e MARATHON_MASTER=zk://${HOST_IP}:2181/mesos \
+-e MARATHON_ZK=zk://${HOST_IP}:2181/marathon \
+--name marathon \
+--restart always \
+mesoscloud/marathon
+```
+* mesoscloud/mesos-slave
+```
+docker run -d \
+--net host \
+-e MESOS_HOSTNAME=${HOST_IP} \
+-e MESOS_IP=${HOST_IP} \
+-e MESOS_MASTER=zk://${HOST_IP}:2181/mesos \
+-v /sys/fs/cgroup:/sys/fs/cgroup \
+-v /var/run/docker.sock:/var/run/docker.sock \
+--name mesos-slave-2 \
+--restart always \
+--privileged \
+mesoscloud/mesos-slave
+```
+* mesoscloud/chronos
+```
+docker run -d \
+-e CHRONOS_HTTP_PORT=4400 \
+-e CHRONOS_MASTER=zk://${HOST_IP}:2181/mesos \
+-e CHRONOS_ZK_HOSTS=${HOST_IP}:2181 \
+--name chronos --net host --restart always mesoscloud/chronos
+```
