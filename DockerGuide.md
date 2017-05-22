@@ -74,4 +74,10 @@ EXPOSE 80
 STOPSIGNAL SIGQUIT
 
 CMD ["nginx", "-g", "daemon off;"]
+```   
+* Run nginx image
 ```
+docker run -dti -p 80 xuntian/mynginxtest  
+docker run -dti -p 80 -v /root/nginx/www:/var/www/html xuntian/mynginxtest  
+```   
+
