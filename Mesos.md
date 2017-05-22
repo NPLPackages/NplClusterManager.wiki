@@ -75,3 +75,25 @@ docker run -d \
 -e CHRONOS_ZK_HOSTS=${HOST_IP}:2181 \
 --name chronos --net host --restart always mesoscloud/chronos
 ```
+
+## Marathon 
+```
+{
+  "id": "a1",
+  "cmd": "npl",
+  "cpus": 0.5,
+  "mem": 256.0,
+  "instances": 1,
+  "container": {
+    "type": "DOCKER",
+    "docker": {
+      "image": "121.14.117.251:5000/npl-keepwork",
+      "network": "BRIDGE",
+      "portMappings": [
+        { "containerPort": 8080, "hostPort": 0, "servicePort": 9000, "protocol": "tcp" },
+        { "containerPort": 161, "hostPort": 0, "protocol": "udp"}
+      ]
+    }
+  }
+}
+```
