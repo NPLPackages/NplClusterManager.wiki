@@ -71,8 +71,6 @@ RUN apt-get -y update && apt-get -y install nginx && apt-get clean && rm -rf /va
 
 EXPOSE 80
 
-STOPSIGNAL SIGQUIT
-
 CMD ["nginx", "-g", "daemon off;"]
 ```   
 * Run nginx image
