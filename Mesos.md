@@ -1,6 +1,10 @@
-## Mesos 简述
+# Mesos Introduction
 
-Apache Mesos由四个组件组成，分别是Mesos-master，mesos-slave，framework和executor。   
+## Key components  
+* zookeeper 
+* master  
+* slave 
+* framework including scheduler and executor。   
 
 1. Mesos-master是整个系统的核心，负责管理接入mesos的各个framework（由frameworks_manager管理）和slave（由slaves_manager管理），并**将slave上的资源按照某种策略分配给framework**。   
 
