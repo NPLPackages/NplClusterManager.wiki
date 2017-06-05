@@ -15,9 +15,17 @@ WORKDIR /opt/NPLRuntime
 RUN git submodule init && git submodule update
 RUN chmod +x npl_install.sh; sync; ./npl_install.sh && rm -rf /opt/NPLRuntime/bin && rm -rf /usr/local/include/boost
 ```
-* 执行shell指令
+* 执行shell指令进行构建
 ```
 docker build -t xuntian/npl-runtime ./
+```
+* 测试
+```
+docker run -dti -p 8099:8099 xuntian/npl-runtime
+```
+运行以上命令，如果能打开网页，则成功构建npl-runtime镜像
+* 上传镜像至仓库
+```
 docker tag xuntian/npl-runtime 121.14.117.251:5000/npl-runtime 
 docker push 121.14.117.251:5000/npl-runtime
 ```
