@@ -29,3 +29,39 @@ docker run -dti -p 8099:8099 xuntian/npl-runtime
 docker tag xuntian/npl-runtime 121.14.117.251:5000/npl-runtime 
 docker push 121.14.117.251:5000/npl-runtime
 ```
+## keepwork镜像的构建
+* 源代码url: https://github.com/tatfook/wikicraft -b wxa_dev
+* Dockerfile
+```
+FROM xuntian/npl-runtime:latest
+MAINTAINER xuntian "li.zq@foxmail.com"
+RUN apt-get -y update && apt-get -y install nginx && apt-get clean && rm -rf /var/lib/apt/lists/*
+ADD nginx_config /etc/nginx/sites-available/default
+ADD ./ /opt/wikicraft/
+EXPOSE 80
+EXPOSE 8099
+WORKDIR /opt/wikicraft
+ENTRYPOINT ["./run.sh"]
+```
+* 构建指令
+```
+docker build -t xuntian/npl-keepwork ./
+```
+* 测试
+```
+docker run -dti -p 80:80 -p 8099:8099 xuntian/npl-keepwork
+```
+运行上面命令后，打开 主机IP:80 检查网页是否正常
+* 上传仓库
+```
+docker tag xuntian/npl-keepwork 121.14.117.251:5000/npl-keepwork
+docker push 121.14.117.251:5000/npl-keepwork
+```
+
+## 存在问题
+1. docker in docker 安装存在问题，容器内的docker daemon会与宿主机的docker daemon冲突，就是jenkins服务暂时无法docker化
+2. 目前jenkins是安装在我实验室的香港服务器上的，因为在大富国内服务器上测试npl runtime时下载软件包，特别是boost包特别慢
+
+## 这周的工作
+1. 解决docker in docker 问题
+2. gitlab服务的docker化
