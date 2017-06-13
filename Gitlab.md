@@ -18,5 +18,6 @@ docker run --detach \
 ```
 
 ## Gitlab with high availability 
-* [https://docs.gitlab.com/ce/university/high-availability/aws/](https://docs.gitlab.com/ce/university/high-availability/aws/)
+* [https://docs.gitlab.com/ce/university/high-availability/aws/](https://docs.gitlab.com/ce/university/high-availability/aws/)    
+* [http://www.oschina.net/translate/gitlab-high-availability](http://www.oschina.net/translate/gitlab-high-availability)
 
