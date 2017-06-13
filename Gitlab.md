@@ -16,3 +16,7 @@ docker run --detach \
     --volume /srv/gitlab/data:/var/opt/gitlab \
     gitlab/gitlab-ce:latest
 ```
+
+## Gitlab with high availability 
+* [https://docs.gitlab.com/ce/university/high-availability/aws/](https://docs.gitlab.com/ce/university/high-availability/aws/)
+
