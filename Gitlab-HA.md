@@ -31,3 +31,19 @@ nginx['redirect_http_to_https'] = true
 
 ## Redis
 
+
+## Note
+```
+curl -LJO https://packages.gitlab.com/gitlab/gitlab-ce/packages/ubuntu/xenial/gitlab-ce_9.2.6-ce.0_amd64.deb/download
+
+docker run --name db -e POSTGRES_PASSWORD=1234 -d postgres
+
+docker run --name db -dti -p 5432:5432 -e POSTGRES_PASSWORD=123456 -e POSTGRES_USER=gitlab postgres
+
+docker run --name db -dti -p 5432:5432 -e POSTGRES_PASSWORD=123456 -e POSTGRES_USER=gitlab postgres
+
+docker run -v /myredis/conf/redis.conf:/usr/local/etc/redis/redis.conf --name myredis redis redis-server /usr/local/etc/redis/redis.conf
+
+docker run -dti --name redis -p 6379:6379 redis
+```
+
