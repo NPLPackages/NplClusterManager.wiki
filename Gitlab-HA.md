@@ -27,9 +27,10 @@ nginx['redirect_http_to_https'] = true
 ```
 
 ## Postgresql
+docker run --name db -dti -p 5432:5432 -e POSTGRES_PASSWORD=123456 -e POSTGRES_USER=gitlab postgres
 
-
-## Redis
+## Redis
+docker run -dti --name -p 6379:6379 redis
 
 
 ## Note
