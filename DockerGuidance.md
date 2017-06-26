@@ -81,3 +81,9 @@ docker run -dti -p 80 -v /root/nginx/www:/var/www/html xuntian/mynginxtest
 
 ## Dcoekr Registry
 [details](https://github.com/NPLPackages/NplClusterManager/wiki/DockerRegistry)
+
+## Docker daemon 
+* connect remote docker daemon
+```
+export DOCKER_HOST="tcp://121.14.117.229:2375"
+```
