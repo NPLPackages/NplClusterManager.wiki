@@ -8,16 +8,15 @@
 
 ## Configure gitlab
 ```
-external_url 'http://gitlab-ha.invalid'
 gitlab_rails['db_adapter'] = "postgresql"
 gitlab_rails['db_encoding'] = "unicode"
-gitlab_rails['db_database'] = "gitlab-prod"
+gitlab_rails['db_database'] = "gitlab"
 gitlab_rails['db_pool'] = 10
 gitlab_rails['db_username'] = "gitlab"
-gitlab_rails['db_password'] = "somefancyandhardtoguesspass"
-gitlab_rails['db_host'] = "node-pgsql01.invalid"
+gitlab_rails['db_password'] = “123456”
+gitlab_rails['db_host'] = “47.52.20.34”
 gitlab_rails['db_port'] = 5432
-gitlab_rails['redis_host'] = "node-pgsql01.invalid"
+gitlab_rails['redis_host'] = "47.52.20.34"
 gitlab_rails['redis_port'] = 6379
 gitlab_rails['redis_database'] = 0
 postgresql['enable'] = false
