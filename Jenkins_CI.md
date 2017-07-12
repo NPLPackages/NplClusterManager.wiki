@@ -1,5 +1,5 @@
 # Jenkins持续集成
-
+* http://www.linuxidc.com/Linux/2016-12/138290.htm
 ## Jenkins环境
 * Jenkins直接安装在裸机上，因为docker in docker安装目前还有一些问题没有解决，访问url：47.90.1.144:8080, 用户名：keepwork, 密码：keepwork.
 * 新建npl-runtime项目，git代码url为https://github.com/LiXizhi/NPLRuntime
