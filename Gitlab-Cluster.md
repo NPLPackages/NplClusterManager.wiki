@@ -113,15 +113,15 @@ gitlab-rake gitlab:check SANITIZE=true
 * 编辑nginx配置文件/etc/nginx/nginx.conf
 ```
 upstream myapp {
-                server 47.52.26.27:8080;
-                server 47.52.26.27:5432;
-         }
+    server 47.52.26.27:8080;
+    server 47.52.26.27:5432;
+}
 
-        server {
-            listen 80;
-            server_name 47.52.26.27;
-            location / {
-                proxy_pass http://myapp;
-            }
-        }
+server {
+    listen 80;
+    server_name 47.52.26.27;
+    location / {
+        proxy_pass http://myapp;
+    }
+}
 ```
